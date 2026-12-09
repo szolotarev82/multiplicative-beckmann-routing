@@ -1,3 +1,4 @@
+[![DOI](https://zenodo.org/badge/github/1490461031.svg)](https://doi.org/10.5281/zenodo.25026567)
 # Multiplicative Beckmann Regularization with Arc Multipliers for Scale-Invariant Network Flow
 
 A self-contained Go implementation and benchmark suite for **dimensionally consistent multiplicative Beckmann regularization** with dimensionless arc multipliers ($`D_{\mathrm{reg}}(f; \lambda)`$) in multi-path network flow optimization and optimal transport **without known arc capacities** ($C_i = \infty$), as well as its exact vanishing bridge to nonlinear Beckmann/Wardrop equilibria.
