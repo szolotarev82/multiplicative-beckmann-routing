@@ -1,6 +1,6 @@
 # Multiplicative Beckmann Regularization with Arc Multipliers for Scale-Invariant Network Flow
 
-A self-contained Go implementation and benchmark suite for **dimensionally consistent multiplicative Beckmann regularization** with dimensionless arc multipliers ($D_{\mathrm{reg}}(f; \lambda)$) in multi-path network flow optimization and optimal transport **without known arc capacities** ($C_i = \infty$), as well as its exact vanishing bridge to nonlinear Beckmann/Wardrop equilibria.
+A self-contained Go implementation and benchmark suite for **dimensionally consistent multiplicative Beckmann regularization** with dimensionless arc multipliers ($`D_{\mathrm{reg}}(f; \lambda)`$) in multi-path network flow optimization and optimal transport **without known arc capacities** ($C_i = \infty$), as well as its exact vanishing bridge to nonlinear Beckmann/Wardrop equilibria.
 
 ---
 
@@ -9,7 +9,7 @@ A self-contained Go implementation and benchmark suite for **dimensionally consi
 In cloud load balancing, software-defined networking (SDN), and early-stage logistics, link capacities $C_i$ are frequently unknown or uncalibrated, while baseline marginal costs $c_i(x) > 0$ are known:
 
 1. **Collapse under linear costs ($c_i(x) = c_i$):** Pure linear routing sends $100\%$ of traffic onto a single shortest path, and unregularized Kron–Kirchhoff solvers suffer from positive feedback ($G_i \propto f_i$).
-2. **Boundary sticking under general nonlinear costs ($c_i(x)$):** Even when $c_i(x)$ is strictly increasing, the factor $f_i$ in the numerator of $G_i = f_i / c_i(f_i)$ drives $G_i \to 0$ as $f_i \to 0$, trapping backup arcs on the boundary.
+2. **Boundary sticking under general nonlinear costs ($`c_i(x)`$):** Even when $c_i(x)$ is strictly increasing, the factor $f_i$ in the numerator of $G_i = f_i / c_i(f_i)$ drives $G_i \to 0$ as $f_i \to 0$, trapping backup arcs on the boundary.
 3. **Flaws of classical additive penalties:** Additive Tikhonov ($\frac{\lambda}{2}\sum f_i^2$) and entropic Sinkhorn ($\varepsilon \sum f_i \ln f_i$) penalties introduce dimensional hyperparameters, break scale invariance under demand scaling $F \mapsto \gamma F$, and exponentially suppress higher-cost backup paths.
 
 ---
@@ -28,9 +28,9 @@ $$G_i(f; \lambda) = \frac{f_i}{\partial D_{\mathrm{reg}} / \partial f_i} = \frac
 
 Varying the dimensionless multipliers $\lambda_i > 0$ continuously spans the entire spectrum between regularized balancing and unregularized Beckmann/Wardrop optima:
 
-* **Canonical scale-invariant balancing ($\lambda_i = 1$):** Eliminates boundary sticking ($G_i \to 0$) for general nonlinear $c_i(x) > 0$. For linear costs $c_i(x) = c_i$, $D_{\mathrm{reg}}(f; \lambda) = \frac{1}{2F}\sum (\lambda_i c_i) f_i^2$ solves to **exact KKT optimality** ($0.00$ residual) in a single linear Laplacian pass with zero global hyperparameters and strict scale invariance ($f^*(\gamma F) = \gamma f^*(F)$).
+* **Canonical scale-invariant balancing ($\lambda_i = 1$):** Eliminates boundary sticking ($G_i \to 0$) for general nonlinear $c_i(x) > 0$. For linear costs $c_i(x) = c_i$, $D_{\mathrm{reg}}(f; \lambda) = \frac{1}{2F}\sum (\lambda_i c_i) f_i^2$ solves to **exact KKT optimality** ($0.00$ residual) in a single linear Laplacian pass with zero global hyperparameters and strict scale invariance ($`f^*(\gamma F) = \gamma f^*(F)`$).
 * **Exact emulation of power laws $k > 1$ & optimal acceleration ($\gamma_{\mathrm{opt}} = 1/p$):** Setting $\lambda_i(f) = \big(c_i(f_i)/c_{\mathrm{ref}}\big)^{\frac{2-k}{k-1}}$ reproduces any $p$-Laplacian selectivity profile inside the exact linear Kirchhoff solver. For barrier costs of order $p$, the curvature-matching exponent $k_{\mathrm{opt}} = \frac{2p+1}{p+1}$ maps to $\gamma_{\mathrm{opt}} = \frac{1}{p}$ ($\gamma_{\mathrm{opt}} = 1/2$ for M/M/1 delays).
-* **Vanishing regularization ($\lambda_i \to F / f_i^*$ on active arcs, $\lambda_i \to +\infty$ on inactive arcs):** The factor $\lambda_i f_i^* / F \equiv 1$ cancels out, recovering the exact unregularized nonlinear Beckmann / Wardrop equilibrium ($G_i = f_i^* / c_i(f_i^*)$) and shortest-path routing ($G_i = f_i^* / c_i$).
+* **Vanishing regularization ($\lambda_i \to F / f_i^*$ on active arcs, $\lambda_i \to +\infty$ on inactive arcs):** The factor $\lambda_i f_i^* / F \equiv 1$ cancels out, recovering the exact unregularized nonlinear Beckmann / Wardrop equilibrium ($`G_i = f_i^* / c_i(f_i^*)`$) and shortest-path routing ($`G_i = f_i^* / c_i`$).
 
 ---
 
